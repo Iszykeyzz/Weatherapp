@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script defer src="script.js"></script>
+  
+  <title>Frontend Mentor | Weather app</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    .attribution { font-size: 11px; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+  </style>
+</head>
+<body>
+
+
+  <div class="container">
+
+    <div class="loading">Loading...</div>
+
+    <div class="header">
+      <div class="logo">
+        <img src="./assets/images/logo.svg" alt="an image of the logo">
+      </div>
+
+      <div class="units">
+        <div class="unit-img">
+          <img src="./assets/images/icon-units.svg" alt="Units icon">
+        </div>
+        <button class="units-btn">Units</button>
+        <div class="unit-btns">
+          <button class="switchbtn">Switch to Imperial</button>
+          <p class="select-temperature">Temperature</p>
+          <button class="celsius active">Celsius °C</button>
+          <button class="fahrenheit">Fahrenheit °F</button>
+          <p class="select-windspeed">Wind Speed</p>
+          <button class="kmh active">km/h</button>
+          <button class="mph">mph</button>
+          <p class="select-precip">Precipitation</p>
+          <button class="mm active">mm</button>
+          <button class="inch">inch</button>
+        </div>
+      </div>  
+      
+    </div>
+
+    <div class="error">
+      <div class="error-img">
+        <img src="./assets/images/icon-error.svg" alt="an error image">
+      </div>
+      <h1 class="error-title">Something went wrong</h1>
+      <p class="error-pr">We couldn't connect to the server(API Error). Please try again in a few moment.. </p>
+      <div class="retry-details">
+         <div class="retry-img"><img src="./assets/images/icon-retry.svg" alt=""></div>
+        <button class="retry">Retry</button>
+      </div>
+     
+    </div>
+
+
+    <h1 class="title">How's the sky looking today?</h1>
+
+    <div class="input-field">
+      <!-- <div class="search-icon">
+        <img src="./assets/images/icon-search.svg" alt="Search icon">
+      </div> -->
+      <input type="text" id="search" placeholder="Search for a city...">
+      <button class="search-btn">Search</button>
+    </div>
+
+    <div class="main-forecast">
+      <div class="left-items">
+        <div class="forecast-dashboard">
+          <div class="details">
+            <h3 class="country">Berlin, Germany</h3>
+            <p class="date">Monday, 15th August 2023</p>
+          </div>
+          <div class="weather-details">
+            <div class="weather-img">
+              <img src="./assets/images/icon-sunny.webp" alt="image of the weather" id="weather-img">
+            </div>
+            <h2 class="weather-number">24°C</h2>
+          </div>
+        </div>
+        <div class="small-boxes">
+          <div class="small-box item1">
+            <p>Feels like</p>
+            <h3 class="feels">24°C</h3>
+          </div>
+          <div class="small-box item2">
+            <p>Humidity</p>
+            <h3 class="humidity">78%</h3>
+          </div>
+           <div class="small-box item3">   
+            <p>Wind speed</p>
+            <h3 class="windspeed">10 km/h</h3>
+          </div>
+          <div class="small-box item4">
+            <p>Precipitation</p>
+            <h3 class="prep">0 mm</h3>
+          </div>
+        </div>
+
+
+        <h4 class="daily-forecast">
+          Daily Forecast
+        </h4>
+
+        <div class="weekly-forecast">
+          <div class="tues weekly-details">
+            <p>Tues</p>
+            <img src="./assets/images/icon-rain.webp" alt="image of the weather">
+            <h3>22°C</h3>
+          </div>
+          <div class="wed weekly-details">
+            <p>Wed</p>
+            <img src="./assets/images/icon-drizzle.webp" alt="image of the weather">
+            <h3>24°C</h3>
+          </div>
+          <div class="thurs weekly-details">
+            <p>Thurs</p>
+            <img src="./assets/images/icon-sunny.webp" alt="image of the weather">
+            <h3>26°C</h3>
+          </div>
+          <div class="fri weekly-details">
+            <p>Fri</p>
+            <img src="./assets/images/icon-partly-cloudy.webp" alt="image of the weather">
+            <h3>28°C</h3>
+          </div>
+          <div class="sat weekly-details">
+            <p>Sat</p>
+            <img src="./assets/images/icon-storm.webp" alt="image of the weather">
+            <h3>30°C</h3>
+          </div>
+          <div class="sun weekly-details">
+            <p>Sun</p>
+            <img src="./assets/images/icon-snow.webp" alt="image of the weather">
+            <h3>32°C</h3>
+          </div>
+          <div class="mon weekly-details">
+            <p>Mon</p>
+            <img src="./assets/images/icon-fog.webp" alt="image of the weather">
+            <h3>34°C</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-item">
+        <div class="hourly-forecast">
+          <div class="hourly-header">
+            <h3>Hourly Forecast</h3>
+            <div class="hourly-days">
+              <button class="pick-day-btn">Today</button>
+              <div class="day_dropdown">
+                <button class="monday">Monday</button>
+                <button class="tuesday">Tuesday</button>
+                <button class="wednesday">Wednesday</button>
+                <button class="thursday">Thursday</button>
+                <button class="friday">Friday</button>
+                <button class="saturday">Saturday</button>
+                <button class="sunday">Sunday</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hourly-container">
+              <div class="hourly-details">
+              <div class="img-p">
+                <img src="./assets/images/icon-sunny.webp" alt="">
+                <p>2pm</p>
+              </div>
+              <h3>64°</h3>
+            </div>
+            <div class="hourly-details">
+              <div class="img-p">
+                <img src="./assets/images/icon-partly-cloudy.webp" alt="">
+                <p>3pm</p>
+              </div>
+              <h3>66°</h3>
+            </div>
+            <div class="hourly-details">
+              <div class="img-p">
+                <img src="./assets/images/icon-partly-cloudy.webp" alt="">
+                <p>4pm</p>
+              </div>
+              <h3>68°</h3>
+            </div>
+            <div class="hourly-details">
+              <div class="img-p">
+                <img src="./assets/images/icon-rain.webp" alt="">
+                <p>6pm</p>
+              </div>
+              <h3>70°</h3>
+            </div>
+            <div class="hourly-details">
+              <div class="img-p">
+                <img src="./assets/images/icon-storm.webp" alt="">
+                <p>7pm</p>
+              </div>
+              <h3>72°</h3>
+            </div>
+            <div class="hourly-details">
+              <div class="img-p">
+                <img src="./assets/images/icon-snow.webp" alt="">
+                <p>8pm</p>
+              </div>
+              <h3>74°</h3>
+            </div>
+            <div class="hourly-details">
+              <div class="img-p">
+                <img src="./assets/images/icon-fog.webp" alt="">
+                <p>9pm</p>
+              </div>
+              <h3>76°</h3>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+      
+
+  <div class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
+    Coded by <a href="#">Your Name Here</a>.
+  </div>
+</body>
+</html>
